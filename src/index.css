@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+@import './shared/styles/utilStyles.css';
+
+@theme {
+    --font-sans: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+    --color-surface: #f1f4f9;
+    --color-line: #cbd3e0;
+    --color-navy: #14213d;
+    --color-navy-soft: #26365c;
+    --color-muted: #4d5a73;
+
+    --color-info: #1d4ed8;
+    --color-info-tint: #e8effe;
+    --color-urgent: #b3191c;
+    --color-urgent-dark: #8a1215;
+    --color-urgent-tint: #fde8e8;
+    --color-med: #92400e;
+    --color-med-dark: #78330b;
+    --color-med-tint: #fff1d6;
+    --color-ok: #166534;
+    --color-ok-dark: #14532d;
+    --color-ok-tint: #e3f6e9;
+}
+
+@layer base {
+    html {
+        color-scheme: light;
+    }
+    html[data-large-text='true'] {
+        font-size: 125%;
+    }
+    body {
+        @apply bg-surface text-navy;
+    }
+    :focus-visible {
+        outline: 3px solid var(--color-info);
+        outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            transition: none !important;
+            animation: none !important;
+        }
+    }
+}
